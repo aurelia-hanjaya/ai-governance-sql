@@ -1,5 +1,5 @@
 # How does AI regulation get through the U.S. Congress?
-analysing 1,252 AI laws, policies and standards from the AGORA dataset.
+PostgreSQL project analysing 1,252 AI laws, policies and standards from the AGORA dataset, with a focus on careful data checking.
 
 ## Headline finding
 **Of 196 enacted U.S. federal AI measures in AGORA, 189 (96%) passed inside a larger law.** Only 7 were in bills of their own.
@@ -13,7 +13,7 @@ analysing 1,252 AI laws, policies and standards from the AGORA dataset.
 ## Status
 - [x] Schema design, cleaning, loading and quality checks
 - [x] Classification of federal measures by route
-- [ ] Theme, timing and sensitivity analysis
+- [ ] Theme and sensitivity analysis
 
 ## How to run it
 1. Create a PostgreSQL database.
@@ -59,7 +59,7 @@ The four source files become eight linked tables. Tags and collections were stor
 |---|---|
 | Authorities, collections and documents loaded | All rows (105, 15 and 1,252) |
 | Segments loaded | 10,982 of 11,092; the other 110 are explained above |
-| Split tags compared with the source's true/false columns | 17,266 matches, 0 mismatches |
+| Spot check: Privacy tag compared with the source's true/false column | Both counts match |
 
 ## Limitations
 - **Measures are not laws.** AGORA often lists sections of one law separately, so the 151 NDAA measures come from a small number of annual defence acts.
@@ -67,6 +67,7 @@ The four source files become eight linked tables. Tags and collections were stor
 - **Coverage is uneven.** AGORA is most complete for U.S. federal documents since 2020. Other jurisdictions are collected less systematically.
 - **Missing tags are not random.** 46.7% of Proposed documents have no themes, against 15.4% of Enacted ones.
 - **Some classification was manual.** The document IDs are listed in `05_federal_measures.sql` so that others can check them.
+- **AI assistance.** I used Claude to help draft and review the SQL.
 
 ## Data source and licence
 - **Dataset:** AGORA (AI GOvernance and Regulatory Archive), v1.36.0, published 24 December 2026
@@ -75,4 +76,5 @@ The four source files become eight linked tables. Tags and collections were stor
 - **DOI:** https://doi.org/10.5281/zenodo.25601676
 - **Licence:** [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
 
-The raw data is not included in this repository. It was cleaned, split into linked tables and loaded into PostgreSQL. This is an independent, non-commercial project and is not endorsed by the dataset's creators.
+The raw data is not included in this repository, it was cleaned, split into linked tables. 
+This is an independent, non-commercial project and is not endorsed by dataset's creators.
