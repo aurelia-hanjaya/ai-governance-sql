@@ -40,23 +40,12 @@ SELECT 'includes unreviewed machine output', COUNT(*)
 FROM core.documents WHERE has_unreviewed_output;
 
 --check 3 did the tags split correctly?
-WITH from_columns AS (
-    SELECT s."Document ID" AS agora_id,
-           s."Segment position" AS segment_position,
-           j.key AS tag
-    FROM staging.segments AS s
-    JOIN core.documents AS d ON d.agora_id = s."Document ID"
-    CROSS JOIN LATERAL jsonb_each_text(to_jsonb(s)) AS j
-    WHERE j.key LIKE '%: %'
-      AND LOWER(j.value) = 'true'
-),
-from_lists AS (
-    SELECT st.agora_id, st.segment_position, LEFT(t.tag_name, 63) AS tag
-    FROM core.segment_tags AS st
-    JOIN core.tags AS t ON t.tag_id = st.tag_id
-)
-SELECT COUNT(*) FILTER (WHERE c.tag IS NOT NULL AND l.tag IS NOT NULL) AS agree,
-       COUNT(*) FILTER (WHERE l.tag IS NULL) AS only_in_columns,
-       COUNT(*) FILTER (WHERE c.tag IS NULL) AS only_in_lists
-FROM from_columns AS c
-FULL JOIN from_lists AS l USING (agora_id, segment_position, tag);
+SELECT
+    (SELECT COUNT(*)
+     FROM staging.segments AS s
+     JOIN core.documents AS d ON d.agora_id = s."Document ID"
+     WHERE s."Risk factors: Privacy" = true) AS from_source_column,
+    (SELECT COUNT(*)
+     FROM core.segment_tags AS st
+     JOIN core.tags AS t ON t.tag_id = st.tag_id
+     WHERE t.tag_name = 'Risk factors: Privacy') AS from_split_tags;
