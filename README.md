@@ -1,6 +1,5 @@
 # ai-governance-sql
-# Data source
-
+Data source
 - **Dataset:** AGORA (AI GOvernance and Regulatory Archive)
 - **Creators:** Center for Security and Emerging Technology; Purdue University System
 - **Project:** Emerging Technology Observatory
