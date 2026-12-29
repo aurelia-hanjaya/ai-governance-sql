@@ -1,42 +1,78 @@
-# ai-governance-sql
-Data source
-- **Dataset:** AGORA (AI GOvernance and Regulatory Archive)
-- **Creators:** Center for Security and Emerging Technology; Purdue University System
-- **Project:** Emerging Technology Observatory
-- **Version:** 1.36.0 (published 24 December 2026)
-- **DOI:** https://doi.org/10.5281/zenodo.25601676
-- **Downloaded:** 29 December 2026
-- **Licence:** CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)
+# How does AI regulation get through the U.S. Congress?
+analysing 1,252 AI laws, policies and standards from the AGORA dataset.
 
-Raw data is not included in this repository. Download `agora.zip` from DOI link above.
-**Changes made:** data cleaned, multi-value fields split into separate tables, and loaded into PostgreSQL.
-This is an independent, non-commercial project, not endorsed by the dataset's creators.
+## Headline finding
+**Of 196 enacted U.S. federal AI measures in AGORA, 189 (96%) passed inside a larger law.** Only 7 were in bills of their own.
+| Route into law | Measures | Share |
+|---|---|---|
+| National Defense Authorization Act (NDAA) | 151 | 77% |
+| Another large package | 38 | 19% |
+| Its own bill | 7 | 4% |
+
+**Why it matters:** anyone tracking only standalone AI bills would miss most of the federal AI rules that take effect. The annual defence bill is the main one to watch.
+## Status
+- [x] Schema design, cleaning, loading and quality checks
+- [x] Classification of federal measures by route
+- [ ] Theme, timing and sensitivity analysis
+
+## How to run it
+1. Create a PostgreSQL database.
+2. Run `sql/01_staging.sql`.
+3. Download AGORA v1.36.0 from the link below, and import its four CSV files into the `staging` tables. Use UTF-8 and keep blanks as empty text.
+4. Run scripts `02` to `05` in order.
+
+| Script | Purpose |
+|---|---|
+| `01_staging.sql` | Tables for the raw data |
+| `02_schema.sql` | Clean, linked tables with keys and rules |
+| `03_clean_load.sql` | Cleans the data and loads it into `core` |
+| `04_quality_checks.sql` | Tests the load and counts known data issues |
+| `05_federal_measures.sql` | Classifies federal measures by route into law |
+
+## Database design
+The four source files become eight linked tables. Tags and collections were stored as lists inside single cells, so each has its own linking table.
+- **Main tables:** `authorities`, `collections`, `tags`, `documents`, `segments`
+- **Linking tables:** `document_collections`, `document_tags`, `segment_tags`
 
 ## Data cleaning log
-Source: AGORA v1.36.0, containing 1,252 documents and 11,092 segments.
-### Changes made during loading
+### Changes made
 | Issue | Rows affected | Decision |
 |---|---|---|
 | Blank values stored as empty text | Not counted | Converted to NULL |
 | Dates stored as text | All documents | Converted to date type |
 | Several tags or collections in one cell | Tags and Collections columns | Split on semicolons into linking tables |
 | Segments whose parent document is missing from the source file | 110 of 11,092 (1.0%) | Left out of `core`, because their law, status and date are unknown |
+| NDAA provisions not labelled as U.S. federal laws | 23 of 148 | Treated as federal |
+| NDAA provisions missing the NDAA label | 3 (IDs 14, 25, 150) | Reclassified as NDAA after checking their parent law |
+| Enacted federal measures outside the NDAA | 45 | Classified by hand as own bill (7) or part of a larger package (38) |
 
 ### Known issues in the source data
-| Issue | Rows affected | Decision |
+| Issue | Documents affected | Decision |
 |---|---|---|
-| Activity date before proposed date | 11 documents (0.9%) | Kept, but excluded from time-to-enactment |
-| No proposed date | 151 documents (12.1%) | Kept, but excluded from time-to-enactment |
-| No thematic tags | 294 documents (23.5%) | Kept, but excluded from theme analysis |
-| May include unreviewed machine output | 258 documents (20.6%) | Kept; key results tested with and without them |
-| NDAA provisions not labelled as U.S. federal laws | 23 of 148 | Treated as federal, because the NDAA is a federal law |
-| Documents listed in more than one collection | 1,576 links for 1,252 documents | Each document counted once in the analysis |
+| Activity date before proposed date | 11 (0.9%) | Kept, but not suitable for time-based analysis |
+| No proposed date | 151 (12.1%) | Kept, but not suitable for time-based analysis |
+| No thematic tags | 294 (23.5%) | Kept, but not suitable for theme analysis |
+| May include unreviewed machine output | 258 (20.6%) | Kept and flagged |
 
-Untagged documents are not random: 46.7% of Proposed documents have no themes, against 15.4% of Enacted ones. Enactment rates therefore compare only Enacted and Defunct documents.
-
-### Load check
+### Load checks
 | Check | Result |
 |---|---|
 | Authorities, collections and documents loaded | All rows (105, 15 and 1,252) |
 | Segments loaded | 10,982 of 11,092; the other 110 are explained above |
 | Split tags compared with the source's true/false columns | 17,266 matches, 0 mismatches |
+
+## Limitations
+- **Measures are not laws.** AGORA often lists sections of one law separately, so the 151 NDAA measures come from a small number of annual defence acts.
+- **No success rate is reported.** A bill can fail on its own and still become law inside a package, so comparing passed sections with failed bills would mislead.
+- **Coverage is uneven.** AGORA is most complete for U.S. federal documents since 2020. Other jurisdictions are collected less systematically.
+- **Missing tags are not random.** 46.7% of Proposed documents have no themes, against 15.4% of Enacted ones.
+- **Some classification was manual.** The document IDs are listed in `05_federal_measures.sql` so that others can check them.
+
+## Data source and licence
+- **Dataset:** AGORA (AI GOvernance and Regulatory Archive), v1.36.0, published 24 December 2026
+- **Creators:** Center for Security and Emerging Technology; Purdue University System
+- **Project:** Emerging Technology Observatory
+- **DOI:** https://doi.org/10.5281/zenodo.25601676
+- **Licence:** [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+
+The raw data is not included in this repository. It was cleaned, split into linked tables and loaded into PostgreSQL. This is an independent, non-commercial project and is not endorsed by the dataset's creators.
