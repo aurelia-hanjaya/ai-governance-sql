@@ -16,6 +16,6 @@ SELECT agora_id,
            WHEN status <> 'Enacted' THEN 'Not enacted'
            WHEN agora_id IN (26, 27, 28, 34, 60, 70, 1988) THEN 'Own bill'
            ELSE 'Other package'
-       END AS route
+       END AS route -- important for future scripts
 FROM flags
 WHERE is_federal OR is_ndaa;
