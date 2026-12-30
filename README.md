@@ -9,17 +9,22 @@ PostgreSQL project analysing 1,252 AI laws, policies and standards from the AGOR
 | Another large package | 38 | 19% |
 | Its own bill | 7 | 4% |
 
+## Second finding
+**None of the 180 themed measures that passed inside a larger law carry penalties, against 17% (54 of 312) of defunct bills.** Penalties here means civil liability, criminal liability, fines or imprisonment.
+What passes tends to study and support instead: 67% of themed NDAA measures involve a government study or report.
+Both findings hold after checking for unreviewed machine output. This is a pattern, not proof that penalties cause bills to fail.
+
 **Why it matters:** anyone tracking only standalone AI bills would miss most of the federal AI rules that take effect. The annual defence bill is the main one to watch.
 ## Status
 - [x] Schema design, cleaning, loading and quality checks
 - [x] Classification of federal measures by route
-- [ ] Theme and sensitivity analysis
+- [x] Theme and sensitivity analysis
 
 ## How to run it
 1. Create a PostgreSQL database.
 2. Run `sql/01_staging.sql`.
 3. Download AGORA v1.36.0 from the link below, and import its four CSV files into the `staging` tables. Use UTF-8 and keep blanks as empty text.
-4. Run scripts `02` to `05` in order.
+4. Run scripts `02` to `09` in order.
 
 | Script | Purpose |
 |---|---|
@@ -28,6 +33,10 @@ PostgreSQL project analysing 1,252 AI laws, policies and standards from the AGOR
 | `03_clean_load.sql` | Cleans the data and loads it into `core` |
 | `04_quality_checks.sql` | Tests the load and counts known data issues |
 | `05_federal_measures.sql` | Classifies federal measures by route into law |
+| `06_coverage.sql` | Counts documents by jurisdiction and status |
+| `07_routes.sql` | Shows how federal measures become law |
+| `08_themes.sql` | Compares themes and penalties by route |
+| `09_sensitivity.sql` | Tests the findings without flagged records |
 
 ## Database design
 The four source files become eight linked tables. Tags and collections were stored as lists inside single cells, so each has its own linking table.
@@ -67,7 +76,8 @@ The four source files become eight linked tables. Tags and collections were stor
 - **Coverage is uneven.** AGORA is most complete for U.S. federal documents since 2020. Other jurisdictions are collected less systematically.
 - **Missing tags are not random.** 46.7% of Proposed documents have no themes, against 15.4% of Enacted ones.
 - **Some classification was manual.** The document IDs are listed in `05_federal_measures.sql` so that others can check them.
-- **AI assistance.** I used Claude to help draft and review the SQL.
+- **Length may explain part of the penalties gap.** Passed measures are mostly single sections, while failed bills are often whole bills, so penalties may sit in sections AGORA did not list.
+- **AI assistance.** I used Claude to help draft and review the SQL, especially the cleaning and quality checks.
 
 ## Data source and licence
 - **Dataset:** AGORA (AI GOvernance and Regulatory Archive), v1.36.0, published 24 December 2026
