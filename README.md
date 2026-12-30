@@ -70,6 +70,17 @@ The four source files become eight linked tables. Tags and collections were stor
 | Segments loaded | 10,982 of 11,092; the other 110 are explained above |
 | Spot check: Privacy tag compared with the source's true/false column | Both counts match |
 
+### Measures that passed as their own bill
+| AGORA ID | Law | Public law |
+|---|---|---|
+| 26 | Federal permitting for computer-related projects | 117-173 |
+| 27 | AI Training Act | 117-207 |
+| 28 | Countering Human Trafficking Act of 2021 (Section 4) | 117-322 |
+| 34 | FLOODS Act (Section 14) | 117-316 |
+| 60 | IOGAN Act | 116-258 |
+| 70 | IT Modernization Centers of Excellence Program Act | 116-194 |
+| 1988 | TAKE IT DOWN Act | 119-12 |
+
 ## Limitations
 - **Measures are not laws.** AGORA often lists sections of one law separately, so the 151 NDAA measures come from a small number of annual defence acts.
 - **No success rate is reported.** A bill can fail on its own and still become law inside a package, so comparing passed sections with failed bills would mislead.
