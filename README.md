@@ -15,10 +15,6 @@ What passes tends to study and support instead: 67% of themed NDAA measures invo
 Both findings hold after checking for unreviewed machine output. This is a pattern, not proof that penalties cause bills to fail.
 
 **Why it matters:** anyone tracking only standalone AI bills would miss most of the federal AI rules that take effect. The annual defence bill is the main one to watch.
-## Status
-- [x] Schema design, cleaning, loading and quality checks
-- [x] Classification of federal measures by route
-- [x] Theme and sensitivity analysis
 
 ## How to run it
 1. Create a PostgreSQL database.
