@@ -1,7 +1,8 @@
 -- Question:   What do enacted AI measures cover, and do they carry penalties?
 -- Approach:   Join measures to their themes, then count measures per theme and per penalty type.
 -- Result:      67% of tagged NDAA measures and 54% in other packages involve a government study or report, not application.
--- 				None of the 180 tagged measures passed inside a larger law carry penalties, against 17% of defunct bills (a pattern -> maybe penalties increase bill chance to fail.)
+-- 				None of the 180 tagged measures passed inside a larger law carry penalties, against 17% of defunct bills 
+--				(a pattern -> maybe penalties increase bill chance to fail.)
 -- Limitation: 1. Measures with no themes are left out.
 --             2. Some themes are sub-types of others, so one measure can count towards both.
 --             3. Passed measures are mostly single sections and failed bills are often whole bills,
